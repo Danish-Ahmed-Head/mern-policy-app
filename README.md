@@ -1,6 +1,6 @@
 # PolicyBot, HR Policy Assistant (MERN + AI)
 
-An intelligent HR Policy chatbot system that allows employees to query company policies based on their role and experience level. Built with React, Node.js, Python (LangChain + LLaMA), and MongoDB.
+An intelligent HR Policy chatbot system that allows employees to query company policies based on their role and experience level. Built with React, Node.js, Python (LangChain + Phi-3 (llama.cpp)), and MongoDB.
 
 ---
 
@@ -22,7 +22,7 @@ React Frontend (port 3000)
 Node.js / Express API (port 5000)   ←── Auth, Policy CRUD, Chat history
         │
         ▼
-Python FastAPI (port 8000)          ←── AI chatbot (LangChain + LLaMA + FAISS)
+Python FastAPI (port 8000)          ←── AI chatbot (LangChain + Phi-3 (llama.cpp) + FAISS)
         │
         ▼
 MongoDB (port 27017)                ←── Users, Policies, Chat history
@@ -54,7 +54,7 @@ MongoDB (port 27017)                ←── Users, Policies, Chat history
 |---|---|
 | FastAPI | Python API server |
 | LangChain | AI orchestration |
-| LlamaCpp | Run LLaMA model locally (no API key needed) |
+| LlamaCpp | Run the Phi-3 model locally (no API key needed) |
 | FAISS | Vector search for policy retrieval |
 | HuggingFace Embeddings | Convert text to vectors (all-MiniLM-L12-v2) |
 | PyMongo | MongoDB connection |
@@ -90,7 +90,7 @@ mern-policy-app/
 │   │   └── User.js              # User schema
 │   ├── python/
 │   │   ├── api.py               # FastAPI server (AI endpoint)
-│   │   ├── chatbot.py           # LangChain + LLaMA + FAISS logic
+│   │   ├── chatbot.py           # LangChain + Phi-3 (llama.cpp) + FAISS logic
 │   │   └── requirements.txt     # Python dependencies
 │   ├── server.js                # Main Express server
 │   └── .env                     # Environment variables (not committed)
@@ -106,7 +106,7 @@ mern-policy-app/
 - [Python](https://www.python.org/downloads/) 3.10 or later
 
 ### AI Model (Required for Chatbot)
-Download the LLaMA model file and place it anywhere on your machine:
+Download the Phi-3 model file and place it anywhere on your machine:
 - **Model**: `Phi-3-mini-4k-instruct-v0.3-Q4_K_M.gguf`
 - Download from: [HuggingFace, Phi-3-mini](https://huggingface.co/microsoft/Phi-3-mini-4k-instruct-gguf)
 - Set the path in your `.env` file (see setup below)
@@ -298,7 +298,7 @@ The system uses a database called `policyDB` with these collections:
 2. It loads only the policies that apply to that specific person from MongoDB
 3. Those policies are converted into **vectors** (numbers that represent meaning) using a HuggingFace model
 4. When a question is asked, FAISS finds the most relevant policy chunks using **semantic search**
-5. The LLaMA model reads those chunks and generates a human-readable answer
+5. The Phi-3 model reads those chunks and generates a human-readable answer
 6. Responses are cached so repeated questions are answered instantly
 
 ---
