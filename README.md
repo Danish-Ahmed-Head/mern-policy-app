@@ -47,7 +47,6 @@ MongoDB (port 27017)                ←── Users, Policies, Chat history
 | Mongoose | MongoDB connection |
 | JWT | Authentication tokens |
 | Nodemailer | Forgot password emails |
-| bcryptjs | Password hashing |
 
 ### AI Engine (Python)
 | Technology | Purpose |
